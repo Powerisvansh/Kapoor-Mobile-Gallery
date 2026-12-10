@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kapoor Mobile Gallery - Expert mobile repair and all kinds of mobile accessories. Fast service, genuine parts. Call 90342-60034.">
+  <title>Kapoor Mobile Gallery | Mobile Repair & Accessories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              gold: '#FACC15',
+              goldDark: '#EAB308',
+              crimson: '#7F1D1D',
+              crimsonLight: '#991B1B',
+              slate: '#0F172A'
+            }
+          },
+          boxShadow: {
+            'glow': '0 0 40px -10px rgba(250, 204, 21, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    /* Animated hero mesh */
+    .hero-mesh {
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(250,204,21,0.35), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 20%, rgba(127,29,29,0.25), transparent 60%),
+        radial-gradient(ellipse 40% 50% at 70% 80%, rgba(250,204,21,0.20), transparent 60%),
+        linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);
+    }
+    .dark .hero-mesh {
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(250,204,21,0.18), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 20%, rgba(153,27,27,0.35), transparent 60%),
+        radial-gradient(ellipse 40% 50% at 70% 80%, rgba(250,204,21,0.10), transparent 60%),
+        linear-gradient(180deg, #0B1120 0%, #0F172A 100%);
+    }
+    /* Floating icons */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(6deg); }
+    }
+    @keyframes floatY2 {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(-5deg); }
+    }
+    .float-1 { animation: floatY 7s ease-in-out infinite; }
+    .float-2 { animation: floatY2 8s ease-in-out infinite; }
+    .float-3 { animation: floatY 9s ease-in-out infinite 1s; }
+    .float-4 { animation: floatY2 7.5s ease-in-out infinite 0.5s; }
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Mobile menu */
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .mobile-menu.open { max-height: 420px; }
+    /* Filter buttons */
+    .filter-btn.active { background-color: #FACC15; color: #0F172A; border-color: #FACC15; }
+    .dark .filter-btn.active { background-color: #FACC15; color: #0F172A; }
+    /* Product card hide/show */
+    .product-card { transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease; }
+    .product-card.hidden-card { display: none; }
+    /* Focus visible */
+    :focus-visible { outline: 2px solid #FACC15; outline-offset: 2px; }
+    /* Pattern overlay */
+    .dot-pattern {
+      background-image: radial-gradient(rgba(127,29,29,0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .dark .dot-pattern {
+      background-image: radial-gradient(rgba(250,204,21,0.07) 1px, transparent 1px);
+    }
+    /* Form inputs */
+    .form-input {
+      width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid #E2E8F0;
+      background-color: #FFFFFF;
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      color: #0F172A;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-input::placeholder { color: #94A3B8; }
+    .dark .form-input {
+      border-color: #334155;
+      background-color: #1E293B;
+      color: #F1F5F9;
+    }
+    .dark .form-input::placeholder { color: #64748B; }
+    .form-input:focus { border-color: #FACC15; box-shadow: 0 0 0 3px rgba(250,204,21,0.2); outline: none; }
+    select.form-input { cursor: pointer; }
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 5px; }
+    .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    /* WhatsApp float pulse */
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .wa-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #25D366;
+      animation: pulse-ring 1.8s ease-out infinite;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased overflow-x-hidden">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header id="site-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/60 dark:border-slate-800/80">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3">
+        <!-- Brand -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-gold to-yellow-500 flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-brand-slate" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-lg sm:text-xl font-extrabold text-brand-crimson dark:text-brand-gold tracking-tight">Kapoor Mobile Gallery</span>
+            <span class="hidden sm:block text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide uppercase">Repairs & Accessories</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#home" class="nav-link text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-crimson dark:hover:text-brand-gold transition-colors">Home</a>
+          <a href="#services" class="nav-link text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-crimson dark:hover:text-brand-gold transition-colors">Repair Services</a>
+          <a href="#accessories" class="nav-link text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-crimson dark:hover:text-brand-gold transition-colors">Accessories</a>
+          <a href="#book" class="nav-link text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-crimson dark:hover:text-brand-gold transition-colors">Book Repair</a>
+          <a href="#contact" class="nav-link text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-crimson dark:hover:text-brand-gold transition-colors">Contact</a>
+        </div>
+
+        <!-- Right actions -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Theme toggle -->
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full flex items-center justify-center border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-yellow-300 hover:border-brand-gold hover:scale-105 transition-all">
+            <svg id="icon-sun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+            <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+          </button>
+          <!-- Call now -->
+          <a href="tel:+919034260034" class="hidden sm:inline-flex items-center gap-2 bg-brand-crimson hover:bg-brand-crimsonLight text-white text-sm font-semibold px-4 py-2.5 rounded-full transition-all hover:shadow-lg">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            <span>Call Now</span>
+          </a>
+          <!-- Mobile menu button -->
+          <button id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-lg flex items-center justify-center border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <svg id="icon-menu" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav -->
+      <div id="mobile-menu" class="mobile-menu lg:hidden border-t border-slate-200/70 dark:border-slate-800/80">
+        <div class="py-4 flex flex-col gap-1">
+          <a href="#home" class="mobile-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800">Home</a>
+          <a href="#services" class="mobile-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800">Repair Services</a>
+          <a href="#accessories" class="mobile-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800">Accessories</a>
+          <a href="#book" class="mobile-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800">Book Repair</a>
+          <a href="#contact" class="mobile-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-amber-50 dark:hover:bg-slate-800">Contact</a>
+          <a href="tel:+919034260034" class="mt-2 inline-flex items-center justify-center gap-2 bg-brand-crimson text-white text-sm font-semibold px-4 py-3 rounded-xl">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            Call: 90342-60034
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>  <!-- ==================== HERO ==================== -->
+  <section id="home" class="hero-mesh relative pt-28 sm:pt-32 pb-16 sm:pb-24 overflow-hidden">
+    <!-- decorative floating icons -->
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <div class="float-1 absolute top-28 left-[6%] text-amber-400/30 dark:text-amber-300/15">
+        <svg class="w-16 h-16 sm:w-20 sm:h-20" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+      </div>
+      <div class="float-2 absolute top-40 right-[8%] text-rose-700/20 dark:text-rose-400/15">
+        <svg class="w-14 h-14 sm:w-20 sm:h-20" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>
+      </div>
+      <div class="float-3 absolute bottom-24 left-[12%] text-amber-500/20 dark:text-amber-300/10">
+        <svg class="w-14 h-14 sm:w-16 sm:h-16" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>
+      </div>
+      <div class="float-4 absolute bottom-20 right-[14%] text-rose-800/15 dark:text-amber-200/10">
+        <svg class="w-12 h-12 sm:w-16 sm:h-16" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21M3.75 18h13.5A2.25 2.25 0 0019.5 15.75v-6a2.25 2.25 0 00-2.25-2.25H3.75A2.25 2.25 0 001.5 9.75v6A2.25 2.25 0 003.75 18z"/></svg>
+      </div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 bg-amber-100 dark:bg-amber-400/10 text-amber-900 dark:text-amber-300 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase mb-6 border border-amber-200 dark:border-amber-400/20">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            Trusted Local Mobile Experts
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-slate-900 dark:text-white tracking-tight">
+            Your One-Stop Shop for 
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-crimson to-rose-600 dark:from-brand-gold dark:to-amber-300">Mobile Repairs</span>
+            &amp; Accessories
+          </h1>
+          <p class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
+            Fast, reliable repairs and genuine mobile accessories under one roof. From cracked screens to the latest gadgets &mdash; we've got you covered.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#book" class="inline-flex items-center gap-2 bg-brand-gold hover:bg-brand-goldDark text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-glow transition-all hover:-translate-y-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085"/></svg>
+              Book a Repair
+            </a>
+            <a href="#accessories" class="inline-flex items-center gap-2 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold px-7 py-3.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-gold dark:hover:border-brand-gold transition-all hover:-translate-y-0.5">
+              Browse Accessories
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+            </a>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-600 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+              <span class="font-medium">Fast Turnaround</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+              </span>
+              <span class="font-medium">Genuine Parts</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-400 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
+              </span>
+              <span class="font-medium">Wide Range of Gadgets</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero visual card -->
+        <div class="reveal relative">
+          <div class="relative mx-auto max-w-lg">
+            <div class="absolute -inset-4 bg-gradient-to-tr from-brand-gold/30 to-brand-crimson/20 dark:from-brand-gold/10 dark:to-rose-900/20 rounded-[2rem] blur-2xl"></div>
+            <div class="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur border border-slate-200/80 dark:border-slate-700/80 rounded-[2rem] p-6 sm:p-8 shadow-2xl">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-brand-crimson dark:text-brand-gold">Kapoor Mobile Gallery</p>
+                  <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">We Fix. We Upgrade.</p>
+                </div>
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-400/10 flex items-center justify-center text-amber-600 dark:text-amber-300">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-amber-50 dark:bg-slate-800/80 rounded-2xl p-4 border border-amber-100 dark:border-slate-700">
+                  <div class="w-10 h-10 rounded-xl bg-brand-gold/20 text-amber-700 dark:text-brand-gold flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+                  </div>
+                  <p class="font-bold text-slate-900 dark:text-white">Screen Repair</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Quick & affordable</p>
+                </div>
+                <div class="bg-rose-50 dark:bg-slate-800/80 rounded-2xl p-4 border border-rose-100 dark:border-slate-700">
+                  <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/30 text-brand-crimson dark:text-rose-300 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21M3.75 18h13.5A2.25 2.25 0 0019.5 15.75v-6a2.25 2.25 0 00-2.25-2.25H3.75A2.25 2.25 0 001.5 9.75v6A2.25 2.25 0 003.75 18z"/></svg>
+                  </div>
+                  <p class="font-bold text-slate-900 dark:text-white">Battery Fix</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Genuine batteries</p>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-4 border border-slate-100 dark:border-slate-700">
+                  <div class="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg>
+                  </div>
+                  <p class="font-bold text-slate-900 dark:text-white">Accessories</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Latest collection</p>
+                </div>
+                <div class="bg-green-50 dark:bg-slate-800/80 rounded-2xl p-4 border border-green-100 dark:border-slate-700">
+                  <div class="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </div>
+                  <p class="font-bold text-slate-900 dark:text-white">Trusted Service</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Quality assured</p>
+                </div>
+              </div>
+              <div class="mt-6 flex items-center justify-between gap-4 bg-slate-900 dark:bg-slate-950 text-white rounded-2xl p-4">
+                <div>
+                  <p class="text-xs text-slate-300">Need help now?</p>
+                  <p class="font-bold text-brand-gold text-lg">90342-60034</p>
+                </div>
+                <a href="tel:+919034260034" class="bg-brand-gold text-slate-900 font-bold px-4 py-2.5 rounded-xl text-sm hover:bg-yellow-300 transition-colors">Call</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== HIGHLIGHTS STRIP ==================== -->
+  <section class="bg-brand-crimson text-white py-5 border-y border-rose-900/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div class="flex items-center justify-center gap-3">
+          <svg class="w-6 h-6 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085"/></svg>
+          <span class="text-sm font-semibold">Expert Repairs</span>
+        </div>
+        <div class="flex items-center justify-center gap-3">
+          <svg class="w-6 h-6 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+          <span class="text-sm font-semibold">Genuine Parts</span>
+        </div>
+        <div class="flex items-center justify-center gap-3">
+          <svg class="w-6 h-6 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+          <span class="text-sm font-semibold">Fast Service</span>
+        </div>
+        <div class="flex items-center justify-center gap-3">
+          <svg class="w-6 h-6 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+          <span class="text-sm font-semibold">Latest Accessories</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES ==================== -->
+  <section id="services" class="py-20 sm:py-24 bg-slate-50 dark:bg-slate-900 dot-pattern">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-14">
+        <p class="text-brand-crimson dark:text-brand-gold font-bold text-sm uppercase tracking-widest mb-3">Our Services</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Professional Mobile Repair Services</h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-300 text-lg">Reliable fixes for all major brands. Honest pricing, quality parts, and quick turnaround.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Service 1 -->
+        <article class="reveal group bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-brand-gold/60 dark:hover:border-brand-gold/50 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-start justify-between gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 dark:bg-amber-400/10 text-amber-700 dark:text-brand-gold flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+            </div>
+            <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400">30-60 min</span>
+          </div>
+          <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">Screen &amp; Display Replacement</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">Cracked, flickering, or unresponsive screen? We replace displays with high-quality parts for a like-new look.</p>
+          <button data-service="Screen & Display Replacement" class="estimate-btn mt-5 w-full inline-flex items-center justify-center gap-2 text-sm font-semibold text-brand-crimson dark:text-brand-gold bg-amber-50 dark:bg-slate-700/60 hover:bg-brand-gold hover:text-slate-900 dark:hover:bg-brand-gold dark:hover:text-slate-900 px-4 py-2.5 rounded-xl transition-colors">
+            Get Quick Estimate
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+          </button>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="reveal group bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-brand-gold/60 dark:hover:border-brand-gold/50 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-start justify-between gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-rose-100 dark:bg-rose-400/10 text-brand-crimson dark:text-rose-300 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21M3.75 18h13.5A2.25 2.25 0 0019.5 15.75v-6a2.25 2.25 0 00-2.25-2.25H3.75A2.25 2.25 0 001.5 9.75v6A2.25 2.25 0 003.75 18z"/></svg>
+            </div>
+            <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400">20-40 min</span>
+          </div>
+          <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">Battery Replacement</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">Phone draining fast or not holding charge? Get a genuine battery replacement and restore your phone's life.</p>
+          <button data-service="Battery Replacement" class="estimate-btn mt-5 w-full inline-flex items-center justify-center gap-2 text-sm font-semibold text-brand-crimson dark:text-brand-gold bg-amber-50 dark:bg-slate-700/60 hover:bg-brand-gold hover:text-slate-900 dark:hover:bg-brand-gold dark:hover:text-slate-900 px-4 py-2.5 rounded-xl transition-colors">
+            Get Quick Estimate
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+          </button>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="reveal group bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-brand-gold/60 dark:hover:border-brand-gold/50 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-start justify-between gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-400/10 text-blue-700 dark:text-blue-300 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.86-2.54a4.5 4.5 0 00-1.242-7.244l-4.5-4.5a4.5 4.5 0 00-6.364 6.364L4.34 8.374"/></svg>
+            </div>
+            <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">45-90 min</span>
+          </div>
+          <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">Charging Port &amp; Mic Repair</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">Charging issues or mic not working? We diagnose and fix port, mic, and speaker problems efficiently.</p>
+          <button data-service="Charging Port & Mic Repair" class="estimate-btn mt-5 w-full inline-flex items-center justify-center gap-2 text-sm font-semibold text-brand-crimson dark:text-brand-gold bg-amber-50 dark:bg-slate-700/60 hover:bg-brand-gold hover:text-slate-900 dark:hover:bg-brand-gold dark:hover:text-slate-900 px-4 py-2.5 rounded-xl transition-colors">
+            Get Quick Estimate
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+          </button>
+        </article>
+
+        <!-- Service 4 -->
+        <article class="reveal group bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-brand-gold/60 dark:hover:border-brand-gold/50 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-start justify-between gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-violet-100 dark:bg-violet-400/10 text-violet-700 dark:text-violet-300 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+            </div>
+            <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-400">Same Day</span>
+          </div>
+          <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">Software &amp; Unlocking Solutions</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">Software glitches, slow performance, updates, or unlocking support &mdash; we get your phone running smoothly again.</p>
+          <button data-service="Software & Unlocking Solutions" class="estimate-btn mt-5 w-full inline-flex items-center justify-center gap-2 text-sm font-semibold text-brand-crimson dark:text-brand-gold bg-amber-50 dark:bg-slate-700/60 hover:bg-brand-gold hover:text-slate-900 dark:hover:bg-brand-gold dark:hover:text-slate-900 px-4 py-2.5 rounded-xl transition-colors">
+            Get Quick Estimate
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+          </button>
+        </article>
+
+        <!-- Service 5 -->
+        <article class="reveal group bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-brand-gold/60 dark:hover:border-brand-gold/50 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="flex items-start justify-between gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-cyan-100 dark:bg-cyan-400/10 text-cyan-700 dark:text-cyan-300 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+            </div>
+            <span class="inline-flex items-center text-[11px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200">Diagnosis: 30 min</span>
+          </div>
+          <h3 class="mt-5 text-xl font-bold text-slate-900 dark:text-white">Water Damage Diagnostics</h3>
+          <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed">Phone dropped in water? Bring it in quickly. We perform thorough diagnostics and recovery attempts.</p>
+          <button data-service="Water Damage Diagnostics" class="estimate-btn mt-5 w-full inline-flex items-center justify-center gap-2 text-sm font-semibold text-brand-crimson dark:text-brand-gold bg-amber-50 dark:bg-slate-700/60 hover:bg-brand-gold hover:text-slate-900 dark:hover:bg-brand-gold dark:hover:text-slate-900 px-4 py-2.5 rounded-xl transition-colors">
+            Get Quick Estimate
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+          </button>
+        </article>
+
+        <!-- CTA card -->
+        <article class="reveal bg-gradient-to-br from-brand-crimson to-rose-900 text-white rounded-2xl p-6 border border-rose-900/30 shadow-lg flex flex-col justify-between">
+          <div>
+            <p class="text-brand-gold font-bold text-sm uppercase tracking-wider">Not sure what's wrong?</p>
+            <h3 class="mt-3 text-2xl font-extrabold leading-snug">Get a free quick check &amp; honest advice.</h3>
+            <p class="mt-3 text-rose-100 text-sm leading-relaxed">Tell us the issue and we'll guide you with the best solution and estimated cost.</p>
+          </div>
+          <div class="mt-6 flex flex-col gap-3">
+            <a href="#book" class="inline-flex items-center justify-center gap-2 bg-brand-gold text-slate-900 font-bold px-5 py-3 rounded-xl hover:bg-yellow-300 transition-colors">
+              Book a Repair
+            </a>
+            <a href="tel:+919996251279" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-xl border border-white/20 transition-colors">
+              Call: 99962-51279
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== ACCESSORIES ==================== -->
+  <section id="accessories" class="py-20 sm:py-24 bg-white dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-10">
+        <p class="text-brand-crimson dark:text-brand-gold font-bold text-sm uppercase tracking-widest mb-3">Our Products</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Explore Mobile Accessories</h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-300 text-lg">Quality accessories for every phone and style. Browse our popular categories below.</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="reveal flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="filter-bar">
+        <button class="filter-btn active px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-brand-gold transition-all" data-filter="all">All</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-brand-gold transition-all" data-filter="smartwatch">Smart Watches</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-brand-gold transition-all" data-filter="audio">Audio</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-brand-gold transition-all" data-filter="cases">Covers &amp; Guards</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-brand-gold transition-all" data-filter="charging">Chargers &amp; Cables</button>
+        <button class="filter-btn px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-brand-gold transition-all" data-filter="speakers">Speakers</button>
+      </div>
+
+      <!-- Product grid -->
+      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Smart Watches -->
+        <article class="product-card reveal group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1" data-category="smartwatch">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-amber-50 to-orange-100 dark:from-slate-800 dark:to-slate-800 flex items-center justify-center p-6">
+            <div class="absolute top-3 left-3 bg-brand-crimson text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Popular</div>
+            <svg class="w-24 h-24 text-amber-600/80 dark:text-amber-400/80 group-hover:scale-110 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/>
+            </svg>
+          </div>
+          <div class="p-5">
+            <p class="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wide">Smart Watches</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Smart Watch Series</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Fitness tracking, calls &amp; stylish designs for everyday use.</p>
+            <button class="whatsapp-inquiry mt-4 w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" data-product="Smart Watch Series">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Inquire on WhatsApp
+            </button>
+          </div>
+        </article>
+
+        <!-- AirPods & Earbuds -->
+        <article class="product-card reveal group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1" data-category="audio">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-slate-100 to-blue-100 dark:from-slate-800 dark:to-slate-800 flex items-center justify-center p-6">
+            <div class="absolute top-3 left-3 bg-brand-gold text-slate-900 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Best Seller</div>
+            <svg class="w-24 h-24 text-slate-500 dark:text-slate-300 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 9.75a2.25 2.25 0 00-4.5 0v5.25a2.25 2.25 0 004.5 0V9.75zM19.5 9.75a2.25 2.25 0 00-4.5 0v5.25a2.25 2.25 0 004.5 0V9.75z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 9.75V9A5.25 5.25 0 0112 3.75 5.25 5.25 0 0117.25 9v.75" />
+            </svg>
+          </div>
+          <div class="p-5">
+            <p class="text-xs font-semibold text-blue-700 dark:text-blue-400 uppercase tracking-wide">AirPods &amp; Earbuds</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Wireless Earbuds</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Crystal clear sound with comfortable fit and long battery life.</p>
+            <button class="whatsapp-inquiry mt-4 w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" data-product="Wireless Earbuds (AirPods/Earbuds)">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Inquire on WhatsApp
+            </button>
+          </div>
+        </article>
+
+        <!-- Neckbands -->
+        <article class="product-card reveal group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1" data-category="audio">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-rose-50 to-pink-100 dark:from-slate-800 dark:to-slate-800 flex items-center justify-center p-6">
+            <svg class="w-24 h-24 text-rose-500/80 dark:text-rose-300/80 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 7a5 5 0 0110 0v5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 12v2.5A1.5 1.5 0 008.5 16h0A1.5 1.5 0 0010 14.5V12H7zm7 0v2.5a1.5 1.5 0 001.5 1.5h0a1.5 1.5 0 001.5-1.5V12h-3z" />
+            </svg>
+          </div>
+          <div class="p-5">
+            <p class="text-xs font-semibold text-rose-700 dark:text-rose-400 uppercase tracking-wide">Neckbands</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Bluetooth Neckbands</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Comfortable, tangle-free audio with powerful bass and mic.</p>
+            <button class="whatsapp-inquiry mt-4 w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" data-product="Bluetooth Neckband">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Inquire on WhatsApp
+            </button>
+          </div>
+        </article>
+
+        <!-- Mobile Covers -->
+        <article class="product-card reveal group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1" data-category="cases">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-emerald-50 to-teal-100 dark:from-slate-800 dark:to-slate-800 flex items-center justify-center p-6">
+            <svg class="w-24 h-24 text-emerald-600/80 dark:text-emerald-300/80 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 2.25h4A2.25 2.25 0 0116.25 4.5v15A2.25 2.25 0 0114 21.75h-4A2.25 2.25 0 017.75 19.5v-15A2.25 2.25 0 0110 2.25z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 5.25h4"/>
+            </svg>
+          </div>
+          <div class="p-5">
+            <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide">Mobile Covers &amp; Cases</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Stylish Phone Cases</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Trendy and protective covers for all popular phone models.</p>
+            <button class="whatsapp-inquiry mt-4 w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" data-product="Mobile Covers & Cases">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Inquire on WhatsApp
+            </button>
+          </div>
+        </article>
+        <!-- Tempered Glass -->
+        <article class="product-card reveal group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1" data-category="cases">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-cyan-50 to-sky-100 dark:from-slate-800 dark:to-slate-800 flex items-center justify-center p-6">
+            <svg class="w-24 h-24 text-cyan-600/80 dark:text-cyan-300/80 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3.75h6A2.25 2.25 0 0117.25 6v12A2.25 2.25 0 0115 20.25H9A2.25 2.25 0 016.75 18V6A2.25 2.25 0 019 3.75z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7.5l6 9M11.25 6.75l4.5 6.75"/>
+            </svg>
+          </div>
+          <div class="p-5">
+            <p class="text-xs font-semibold text-cyan-700 dark:text-cyan-400 uppercase tracking-wide">Tempered Glass Guards</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Screen Protectors</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Edge-to-edge protection with high clarity and smooth touch.</p>
+            <button class="whatsapp-inquiry mt-4 w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" data-product="Tempered Glass Screen Protector">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Inquire on WhatsApp
+            </button>
+          </div>
+        </article>
+
+        <!-- Chargers -->
+        <article class="product-card reveal group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1" data-category="charging">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-yellow-50 to-amber-100 dark:from-slate-800 dark:to-slate-800 flex items-center justify-center p-6">
+            <svg class="w-24 h-24 text-amber-600/80 dark:text-amber-300/80 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            </svg>
+          </div>
+          <div class="p-5">
+            <p class="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wide">Chargers &amp; Adapters</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Fast Chargers</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Reliable fast-charging adapters for Android &amp; iPhone devices.</p>
+            <button class="whatsapp-inquiry mt-4 w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" data-product="Fast Mobile Charger / Adapter">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Inquire on WhatsApp
+            </button>
+          </div>
+        </article>
+
+        <!-- Data Cables -->
+        <article class="product-card reveal group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1" data-category="charging">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-violet-50 to-purple-100 dark:from-slate-800 dark:to-slate-800 flex items-center justify-center p-6">
+            <svg class="w-24 h-24 text-violet-600/80 dark:text-violet-300/80 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 7.5h-.75A2.25 2.25 0 004.5 9.75v.75m0 3v.75A2.25 2.25 0 006.75 16.5h.75m9-9h.75a2.25 2.25 0 012.25 2.25v.75m0 3v.75a2.25 2.25 0 01-2.25 2.25h-.75M9 9l6 6m-4.5.75h.008v.008H10.5v-.008zm3-4.5h.008v.008H13.5v-.008z"/>
+            </svg>
+          </div>
+          <div class="p-5">
+            <p class="text-xs font-semibold text-violet-700 dark:text-violet-400 uppercase tracking-wide">Data Cables</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Durable Data Cables</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Strong, fast-charging cables (Type-C, Micro USB, Lightning).</p>
+            <button class="whatsapp-inquiry mt-4 w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" data-product="Data Cable (Type-C / Micro USB / Lightning)">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Inquire on WhatsApp
+            </button>
+          </div>
+        </article>
+
+        <!-- Speakers -->
+        <article class="product-card reveal group bg-slate-50 dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:-translate-y-1" data-category="speakers">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-orange-50 to-red-100 dark:from-slate-800 dark:to-slate-800 flex items-center justify-center p-6">
+            <svg class="w-24 h-24 text-orange-600/80 dark:text-orange-300/80 group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+            </svg>
+          </div>
+          <div class="p-5">
+            <p class="text-xs font-semibold text-orange-700 dark:text-orange-400 uppercase tracking-wide">Music Speakers</p>
+            <h3 class="mt-1 text-lg font-bold text-slate-900 dark:text-white">Portable Speakers</h3>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Loud, clear sound for music on the go. Compact and powerful.</p>
+            <button class="whatsapp-inquiry mt-4 w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors" data-product="Portable Music Speaker">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Inquire on WhatsApp
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <p id="no-products-msg" class="hidden text-center text-slate-500 dark:text-slate-400 mt-10">No products found in this category.</p>
+    </div>
+  </section>
+  <!-- ==================== WHY CHOOSE US ==================== -->
+  <section class="py-16 bg-amber-50 dark:bg-slate-900/60 border-y border-amber-100 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div class="reveal">
+          <p class="text-brand-crimson dark:text-brand-gold font-bold text-sm uppercase tracking-widest mb-3">Why Choose Us</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Local service you can trust</h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-300 text-lg leading-relaxed">At Kapoor Mobile Gallery, we combine skilled repair work with a great selection of mobile accessories. Our goal is simple: quick service, fair pricing, and happy customers.</p>
+          <div class="mt-8 grid sm:grid-cols-2 gap-4">
+            <div class="flex gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-slate-700 flex items-center justify-center text-brand-crimson dark:text-brand-gold flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900 dark:text-white">Quality Workmanship</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Careful repairs with attention to detail.</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-slate-700 flex items-center justify-center text-brand-crimson dark:text-brand-gold flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900 dark:text-white">Quick Turnaround</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Most common repairs done fast.</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-slate-700 flex items-center justify-center text-brand-crimson dark:text-brand-gold flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900 dark:text-white">Fair Pricing</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Honest estimates with no surprises.</p>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-amber-200 dark:border-slate-700 flex items-center justify-center text-brand-crimson dark:text-brand-gold flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900 dark:text-white">Accessories for All</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Everything from cases to smart gadgets.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-200 dark:border-slate-700 shadow-lg">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-brand-gold flex items-center justify-center text-slate-900">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/></svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Kapoor Mobile Gallery</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">All Kinds of Mobile Accessories &amp; Expert Mobile Repair</p>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-700">
+                <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Screen Replacement</span>
+                <span class="text-sm font-bold text-green-700 dark:text-green-400">Available</span>
+              </div>
+              <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-700">
+                <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Battery &amp; Charging Fix</span>
+                <span class="text-sm font-bold text-green-700 dark:text-green-400">Available</span>
+              </div>
+              <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-700">
+                <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Accessories &amp; Gadgets</span>
+                <span class="text-sm font-bold text-green-700 dark:text-green-400">In Stock</span>
+              </div>
+            </div>
+            <a href="https://wa.me/919034260034?text=Hello%20Kapoor%20Mobile%20Gallery%2C%20I%20would%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-3 rounded-xl transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== BOOKING / INQUIRY ==================== -->
+  <section id="book" class="py-20 sm:py-24 bg-white dark:bg-slate-950">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div class="reveal">
+          <p class="text-brand-crimson dark:text-brand-gold font-bold text-sm uppercase tracking-widest mb-3">Book a Repair</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Quick repair booking &amp; inquiry</h2>
+          <p class="mt-4 text-slate-600 dark:text-slate-300 text-lg leading-relaxed">Share your phone issue and preferred visit time. We'll get back to you quickly. You can also send the details directly on WhatsApp in one click.</p>
+
+          <div class="mt-8 space-y-4">
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-400/10 text-amber-700 dark:text-brand-gold flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900 dark:text-white">Fast response</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Send your details and we'll confirm the best time for you.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-400/10 text-brand-crimson dark:text-rose-300 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900 dark:text-white">Genuine parts &amp; honest advice</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400">We recommend only what your phone actually needs.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <div class="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-400/10 text-green-700 dark:text-green-400 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900 dark:text-white">Prefer calling?</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                  <a href="tel:+919034260034" class="text-brand-crimson dark:text-brand-gold font-semibold hover:underline">90342-60034</a>
+                  <span class="mx-1 text-slate-400">/</span>
+                  <a href="tel:+919996251279" class="text-brand-crimson dark:text-brand-gold font-semibold hover:underline">99962-51279</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="bg-slate-50 dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-lg">
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Repair Inquiry Form</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Fill in the details below.</p>
+              </div>
+              <div class="hidden sm:flex w-12 h-12 rounded-2xl bg-brand-gold/20 text-amber-700 dark:text-brand-gold items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>
+              </div>
+            </div>
+
+            <form id="booking-form" novalidate class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Your Name <span class="text-red-500">*</span></label>
+                  <input type="text" id="name" name="name" required class="form-input" placeholder="Enter your name" autocomplete="name">
+                </div>
+                <div>
+                  <label for="phone" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Phone Number <span class="text-red-500">*</span></label>
+                  <input type="tel" id="phone" name="phone" required class="form-input" placeholder="e.g. 98XXXXXXXX" autocomplete="tel">
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="device" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Phone Brand / Model <span class="text-red-500">*</span></label>
+                  <input type="text" id="device" name="device" required class="form-input" placeholder="e.g. Samsung A52 / iPhone 12">
+                </div>
+                <div>
+                  <label for="issue" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Issue Type <span class="text-red-500">*</span></label>
+                  <select id="issue" name="issue" required class="form-input">
+                    <option value="">Select an issue</option>
+                    <option value="Screen & Display Replacement">Screen &amp; Display Replacement</option>
+                    <option value="Battery Replacement">Battery Replacement</option>
+                    <option value="Charging Port & Mic Repair">Charging Port &amp; Mic Repair</option>
+                    <option value="Software & Unlocking Solutions">Software &amp; Unlocking Solutions</option>
+                    <option value="Water Damage Diagnostics">Water Damage Diagnostics</option>
+                    <option value="Other / Not Sure">Other / Not Sure</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="visitTime" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Preferred Visit Time</label>
+                <input type="text" id="visitTime" name="visitTime" class="form-input" placeholder="e.g. Today 5 PM / Tomorrow morning">
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Additional Details (optional)</label>
+                <textarea id="message" name="message" rows="3" class="form-input resize-y" placeholder="Describe the problem briefly..."></textarea>
+              </div>
+
+              <p id="form-feedback" class="text-sm min-h-[1.25rem]" aria-live="polite"></p>
+
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 bg-brand-crimson hover:bg-brand-crimsonLight text-white font-bold px-5 py-3.5 rounded-xl transition-all hover:shadow-lg">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+                  Submit Inquiry
+                </button>
+                <button type="button" id="send-whatsapp-form" class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-3.5 rounded-xl transition-all hover:shadow-lg">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                  Send via WhatsApp
+                </button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">By submitting, you agree to be contacted regarding your inquiry. No spam.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== CONTACT / VISIT ==================== -->
+  <section id="contact" class="py-20 sm:py-24 bg-slate-50 dark:bg-slate-900 dot-pattern">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal text-center max-w-2xl mx-auto mb-14">
+        <p class="text-brand-crimson dark:text-brand-gold font-bold text-sm uppercase tracking-widest mb-3">Contact &amp; Visit</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Get in touch with us</h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-300 text-lg">Call us for repairs, accessories availability, or quick support. We're happy to help.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-8 items-stretch">
+        <!-- Contact cards -->
+        <div class="lg:col-span-2 space-y-5 reveal">
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-400/10 text-amber-700 dark:text-brand-gold flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg">Call Us</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-3">Tap to call for quick assistance.</p>
+                <div class="space-y-2">
+                  <a href="tel:+919034260034" class="flex items-center gap-2 text-brand-crimson dark:text-brand-gold font-semibold hover:underline">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                    +91 90342-60034
+                  </a>
+                  <a href="tel:+919996251279" class="flex items-center gap-2 text-brand-crimson dark:text-brand-gold font-semibold hover:underline">
+                    <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+                    +91 99962-51279
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-400/10 text-brand-crimson dark:text-rose-300 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+              <div class="w-full">
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg">Store Hours</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-3">Drop by during our working hours.</p>
+                <div class="space-y-2 text-sm">
+                  <div class="flex justify-between gap-4">
+                    <span class="text-slate-600 dark:text-slate-300">Monday - Saturday</span>
+                    <span class="font-semibold text-slate-900 dark:text-white">10:00 AM - 8:30 PM</span>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <span class="text-slate-600 dark:text-slate-300">Sunday</span>
+                    <span class="font-semibold text-slate-900 dark:text-white">11:00 AM - 5:00 PM</span>
+                  </div>
+                </div>
+                <p class="mt-3 text-xs text-slate-500 dark:text-slate-400">*Hours may vary on holidays.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-green-100 dark:bg-green-400/10 text-green-700 dark:text-green-400 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg">WhatsApp</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-3">Message us for prices, availability, or repair queries.</p>
+                <a href="https://wa.me/919034260034?text=Hello%20Kapoor%20Mobile%20Gallery%2C%20I%20need%20assistance." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-green-700 dark:text-green-400 font-semibold hover:underline">
+                  Chat on WhatsApp
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map placeholder / Visit us -->
+        <div class="lg:col-span-3 reveal">
+          <div class="h-full min-h-[420px] bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-bold text-slate-900 dark:text-white text-lg">Visit Us</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Kapoor Mobile Gallery &bull; Your local mobile experts</p>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Kapoor+Mobile+Gallery" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-crimson dark:text-brand-gold hover:underline">
+                Open in Maps
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+              </a>
+            </div>
+            <div class="relative flex-1 bg-gradient-to-br from-slate-100 to-amber-50 dark:from-slate-800 dark:to-slate-900 min-h-[340px]">
+              <!-- Decorative map placeholder -->
+              <div class="absolute inset-0 opacity-70 dark:opacity-40" style="background-image: linear-gradient(#cbd5e1 1px, transparent 1px), linear-gradient(90deg, #cbd5e1 1px, transparent 1px); background-size: 40px 40px;"></div>
+              <div class="absolute inset-0">
+                <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 420" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 320 C 120 280, 180 360, 320 300 S 560 180, 800 240" fill="none" stroke="rgba(250,204,21,0.7)" stroke-width="10"/>
+                  <path d="M120 0 C 160 90, 120 170, 200 260 S 260 360, 240 420" fill="none" stroke="rgba(148,163,184,0.7)" stroke-width="8"/>
+                  <path d="M520 0 C 500 100, 580 160, 560 260 S 620 340, 680 420" fill="none" stroke="rgba(148,163,184,0.55)" stroke-width="8"/>
+                  <circle cx="430" cy="210" r="90" fill="rgba(250,204,21,0.10)" />
+                  <circle cx="430" cy="210" r="55" fill="rgba(250,204,21,0.12)" />
+                </svg>
+              </div>
+              <div class="absolute inset-0 flex items-center justify-center p-6">
+                <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-6 max-w-sm w-full text-center">
+                  <div class="mx-auto w-14 h-14 rounded-full bg-brand-crimson text-brand-gold flex items-center justify-center mb-4 shadow-lg">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                  </div>
+                  <p class="font-extrabold text-slate-900 dark:text-white text-lg">Kapoor Mobile Gallery</p>
+                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Mobile Repairs &amp; Accessories</p>
+                  <p class="text-sm text-slate-500 dark:text-slate-400 mt-3">Visit our shop for quick repairs and the latest mobile accessories.</p>
+                  <div class="mt-4 flex flex-col sm:flex-row gap-2 justify-center">
+                    <a href="tel:+919034260034" class="inline-flex items-center justify-center gap-2 bg-brand-gold text-slate-900 font-semibold px-4 py-2.5 rounded-xl hover:bg-yellow-300 transition-colors text-sm">Call Now</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Kapoor+Mobile+Gallery" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-brand-gold transition-colors text-sm">Get Directions</a>
+                  </div>
+                </div>
+              </div>
+              <div class="absolute bottom-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 shadow">
+                <span class="font-semibold text-slate-800 dark:text-white">Map placeholder</span> &bull; Add your exact location link anytime
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-gold to-yellow-500 flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-slate" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-white font-extrabold text-lg leading-tight">Kapoor Mobile Gallery</p>
+              <p class="text-xs text-slate-400 mt-0.5">Repairs &amp; Accessories</p>
+            </div>
+          </div>
+          <p class="mt-4 text-sm text-slate-400 leading-relaxed">All Kinds of Mobile Accessories &amp; Expert Mobile Repair. Your trusted local shop for fast service and genuine products.</p>
+          <div class="mt-5 flex items-center gap-3">
+            <a href="https://wa.me/919034260034" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-green-600 text-white flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            </a>
+            <a href="tel:+919034260034" aria-label="Call" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-gold hover:text-slate-900 text-white flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold text-base mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-brand-gold transition-colors">Home</a></li>
+            <li><a href="#services" class="hover:text-brand-gold transition-colors">Repair Services</a></li>
+            <li><a href="#accessories" class="hover:text-brand-gold transition-colors">Accessories</a></li>
+            <li><a href="#book" class="hover:text-brand-gold transition-colors">Book a Repair</a></li>
+            <li><a href="#contact" class="hover:text-brand-gold transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-white font-bold text-base mb-4">Contact</h4>
+          <ul class="space-y-3 text-sm">
+            <li>
+              <p class="text-slate-400 text-xs uppercase tracking-wide mb-1">Phone</p>
+              <a href="tel:+919034260034" class="hover:text-brand-gold transition-colors font-medium text-slate-200">+91 90342-60034</a>
+            </li>
+            <li>
+              <a href="tel:+919996251279" class="hover:text-brand-gold transition-colors font-medium text-slate-200">+91 99962-51279</a>
+            </li>
+            <li>
+              <p class="text-slate-400 text-xs uppercase tracking-wide mb-1 mt-3">WhatsApp</p>
+              <a href="https://wa.me/919034260034" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition-colors font-medium text-slate-200">+91 90342-60034</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Hours -->
+        <div>
+          <h4 class="text-white font-bold text-base mb-4">Store Hours</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex justify-between gap-4">
+              <span class="text-slate-400">Mon - Sat</span>
+              <span class="text-slate-200 font-medium">10:00 AM - 8:30 PM</span>
+            </li>
+            <li class="flex justify-between gap-4">
+              <span class="text-slate-400">Sunday</span>
+              <span class="text-slate-200 font-medium">11:00 AM - 5:00 PM</span>
+            </li>
+          </ul>
+          <div class="mt-5 p-4 rounded-xl bg-slate-900 border border-slate-800">
+            <p class="text-xs text-slate-400">Need a quick quote?</p>
+            <a href="#book" class="mt-1 inline-flex items-center gap-1 text-brand-gold font-semibold text-sm hover:underline">
+              Book a repair now
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+        <p>&copy; <span id="year"></span> Kapoor Mobile Gallery. All rights reserved.</p>
+        <p class="text-slate-500">Made with care for our customers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919034260034?text=Hello%20Kapoor%20Mobile%20Gallery%2C%20I%20need%20assistance%20with%20a%20mobile%20repair%20or%20accessory."
+     target="_blank" rel="noopener noreferrer"
+     class="wa-pulse fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 w-14 h-14 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+     aria-label="Chat on WhatsApp">
+    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    (function () {
+      const WA_NUMBER = '919034260034';
+      const html = document.documentElement;
+
+      // ---------- Theme ----------
+      const themeToggle = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+
+      function getPreferredTheme() {
+        const stored = localStorage.getItem('kmg-theme');
+        if (stored === 'dark' || stored === 'light') return stored;
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          html.classList.add('dark');
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+          themeToggle.setAttribute('aria-label', 'Switch to light mode');
+        } else {
+          html.classList.remove('dark');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+          themeToggle.setAttribute('aria-label', 'Switch to dark mode');
+        }
+      }
+
+      applyTheme(getPreferredTheme());
+
+      themeToggle.addEventListener('click', function () {
+        const next = html.classList.contains('dark') ? 'light' : 'dark';
+        localStorage.setItem('kmg-theme', next);
+        applyTheme(next);
+      });
+
+      // ---------- Mobile menu ----------
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      function setMenu(open) {
+        mobileMenu.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        iconMenu.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+      }
+
+      menuToggle.addEventListener('click', function () {
+        setMenu(!mobileMenu.classList.contains('open'));
+      });
+
+      document.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', function () { setMenu(false); });
+      });
+
+      // Close mobile menu on resize to desktop
+      let resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          if (window.innerWidth >= 1024) setMenu(false);
+        }, 100);
+      });
+
+      // ---------- Header shadow on scroll ----------
+      const header = document.getElementById('site-header');
+      function handleHeader() {
+        if (window.scrollY > 10) {
+          header.classList.add('shadow-md');
+        } else {
+          header.classList.remove('shadow-md');
+        }
+      }
+      window.addEventListener('scroll', handleHeader, { passive: true });
+      handleHeader();
+
+      // ---------- Scroll reveal ----------
+      const revealElements = document.querySelectorAll('.reveal');
+      function revealOnScroll() {
+        const windowH = window.innerHeight;
+        revealElements.forEach(function (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < windowH - 60) {
+            el.classList.add('visible');
+          }
+        });
+      }
+      window.addEventListener('scroll', revealOnScroll, { passive: true });
+      window.addEventListener('load', revealOnScroll);
+      // Run immediately too (for elements already in view)
+      revealOnScroll();
+      // Also run after a tick to catch layout shifts
+      setTimeout(revealOnScroll, 100);
+
+      // ---------- Accessories filter ----------
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const productCards = document.querySelectorAll('.product-card');
+      const noProductsMsg = document.getElementById('no-products-msg');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          let visibleCount = 0;
+          productCards.forEach(function (card) {
+            const category = card.getAttribute('data-category');
+            const match = filter === 'all' || category === filter;
+            card.classList.toggle('hidden-card', !match);
+            if (match) visibleCount++;
+          });
+
+          noProductsMsg.classList.toggle('hidden', visibleCount !== 0);
+        });
+      });
+
+      // ---------- WhatsApp helpers ----------
+      function openWhatsApp(message) {
+        const url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
+        window.open(url, '_blank', 'noopener');
+      }
+
+      // Product inquiry buttons
+      document.querySelectorAll('.whatsapp-inquiry').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const product = btn.getAttribute('data-product') || 'a product';
+          const message = "Hello Kapoor Mobile Gallery, I would like to inquire about: " + product + ". Please share price and availability.";
+          openWhatsApp(message);
+        });
+      });
+
+      // ---------- Estimate buttons (prefill form) ----------
+      const issueSelect = document.getElementById('issue');
+      const messageField = document.getElementById('message');
+      const bookingSection = document.getElementById('book');
+      const nameField = document.getElementById('name');
+
+      document.querySelectorAll('.estimate-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const service = btn.getAttribute('data-service');
+          if (issueSelect) {
+            // Set value if option exists, otherwise add a temporary option
+            let found = false;
+            for (let i = 0; i < issueSelect.options.length; i++) {
+              if (issueSelect.options[i].value === service) {
+                issueSelect.selectedIndex = i;
+                found = true;
+                break;
+              }
+            }
+            if (!found) {
+              const opt = document.createElement('option');
+              opt.value = service;
+              opt.textContent = service;
+              issueSelect.appendChild(opt);
+              issueSelect.value = service;
+            }
+          }
+          if (messageField && !messageField.value.trim()) {
+            messageField.value = "Hi, I would like a quick estimate for " + service + ".";
+          }
+          // Scroll to form
+          bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Focus name field after scroll
+          setTimeout(function () {
+            if (nameField) nameField.focus({ preventScroll: true });
+          }, 450);
+        });
+      });
+
+      // ---------- Booking form ----------
+      const form = document.getElementById('booking-form');
+      const feedback = document.getElementById('form-feedback');
+      const sendWaFormBtn = document.getElementById('send-whatsapp-form');
+
+      function getFormData() {
+        return {
+          name: document.getElementById('name').value.trim(),
+          phone: document.getElementById('phone').value.trim(),
+          device: document.getElementById('device').value.trim(),
+          issue: document.getElementById('issue').value.trim(),
+          visitTime: document.getElementById('visitTime').value.trim(),
+          message: document.getElementById('message').value.trim()
+        };
+      }
+
+      function validateForm(data) {
+        if (!data.name) return 'Please enter your name.';
+        if (!data.phone) return 'Please enter your phone number.';
+        const phoneDigits = data.phone.replace(/[\s\-\+]/g, '');
+        if (phoneDigits.length < 8 || !/^\d+$/.test(phoneDigits)) return 'Please enter a valid phone number.';
+        if (!data.device) return 'Please enter your phone brand/model.';
+        if (!data.issue) return 'Please select an issue type.';
+        return '';
+      }
+
+      function showFeedback(msg, type) {
+        feedback.textContent = msg;
+        feedback.className = 'text-sm min-h-[1.25rem] ' + (type === 'error' ? 'text-red-600 dark:text-red-400' : 'text-green-700 dark:text-green-400');
+      }
+
+      function buildWhatsAppMessage(data) {
+        let msg = "Hello Kapoor Mobile Gallery, I would like to book a repair/service inquiry.\n\n";
+        msg += "Name: " + data.name + "\n";
+        msg += "Phone: " + data.phone + "\n";
+        msg += "Device: " + data.device + "\n";
+        msg += "Issue: " + data.issue + "\n";
+        if (data.visitTime) msg += "Preferred Visit Time: " + data.visitTime + "\n";
+        if (data.message) msg += "Details: " + data.message + "\n";
+        msg += "\nPlease let me know the estimate and availability.";
+        return msg;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const data = getFormData();
+        const error = validateForm(data);
+        if (error) {
+          showFeedback(error, 'error');
+          return;
+        }
+        // Compose a mailto fallback? No email provided. Show success and also offer WA.
+        // We'll open WhatsApp as a convenient default action too? Better to just show success message.
+        showFeedback('Thank you! Your inquiry is ready. Click "Send via WhatsApp" to send it instantly, or call us directly.', 'success');
+        // Smoothly hint the WhatsApp button
+        sendWaFormBtn.classList.add('ring-2', 'ring-green-300');
+        setTimeout(function(){ sendWaFormBtn.classList.remove('ring-2', 'ring-green-300'); }, 1800);
+      });
+
+      sendWaFormBtn.addEventListener('click', function () {
+        const data = getFormData();
+        const error = validateForm(data);
+        if (error) {
+          showFeedback(error, 'error');
+          // focus first invalid field
+          if (!data.name) document.getElementById('name').focus();
+          else if (!data.phone) document.getElementById('phone').focus();
+          else if (!data.device) document.getElementById('device').focus();
+          else if (!data.issue) document.getElementById('issue').focus();
+          return;
+        }
+        showFeedback('Opening WhatsApp with your details...', 'success');
+        openWhatsApp(buildWhatsAppMessage(data));
+      });
+
+      // ---------- Footer year ----------
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // ---------- Smooth anchor offset for sticky header ----------
+      // Handle hash on load (because sticky header)
+      function offsetAnchor() {
+        if (location.hash && location.hash.length > 1) {
+          const target = document.querySelector(location.hash);
+          if (target) {
+            const headerH = header.offsetHeight;
+            const top = target.getBoundingClientRect().top + window.scrollY - headerH - 12;
+            window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+          }
+        }
+      }
+      // Adjust anchor clicks for consistent offset
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          const hash = a.getAttribute('href');
+          if (!hash || hash === '#') return;
+          const target = document.querySelector(hash);
+          if (target) {
+            e.preventDefault();
+            const headerH = header.offsetHeight;
+            const top = target.getBoundingClientRect().top + window.scrollY - headerH - 12;
+            window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+            history.pushState(null, '', hash);
+          }
+        });
+      });
+      window.addEventListener('load', function () {
+        if (location.hash) setTimeout(offsetAnchor, 50);
+      });
+    })();
+  </script>
+</body>
+</html>
